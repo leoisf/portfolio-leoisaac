@@ -307,6 +307,39 @@ export async function getSkills(): Promise<Skill[]> {
   return initialSkills;
 }
 
+// Helper: Save Skill
+export async function saveSkill(skill: Skill): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("skills").insert([skill]);
+    } catch (err) {
+      console.error("Erro ao salvar skill no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Update Skill
+export async function updateSkill(skill: Skill): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("skills").update(skill).eq("id", skill.id);
+    } catch (err) {
+      console.error("Erro ao atualizar skill no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Delete Skill
+export async function deleteSkill(id: string): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("skills").delete().eq("id", id);
+    } catch (err) {
+      console.error("Erro ao excluir skill do Supabase:", err);
+    }
+  }
+}
+
 // Helper: Fetch Social Initiatives
 export async function getSocialInitiatives(): Promise<SocialInitiative[]> {
   if (supabase) {
@@ -323,6 +356,39 @@ export async function getSocialInitiatives(): Promise<SocialInitiative[]> {
   return initialSocialInitiatives;
 }
 
+// Helper: Save Social Initiative
+export async function saveSocialInitiative(item: SocialInitiative): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("social_initiatives").insert([item]);
+    } catch (err) {
+      console.error("Erro ao salvar iniciativa social no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Update Social Initiative
+export async function updateSocialInitiative(item: SocialInitiative): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("social_initiatives").update(item).eq("id", item.id);
+    } catch (err) {
+      console.error("Erro ao atualizar iniciativa social no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Delete Social Initiative
+export async function deleteSocialInitiative(id: string): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("social_initiatives").delete().eq("id", id);
+    } catch (err) {
+      console.error("Erro ao excluir iniciativa social do Supabase:", err);
+    }
+  }
+}
+
 // Helper: Fetch Clippings
 export async function getClippings(): Promise<ClippingItem[]> {
   if (supabase) {
@@ -337,6 +403,55 @@ export async function getClippings(): Promise<ClippingItem[]> {
     }
   }
   return initialClippings;
+}
+
+// Helper: Save Clipping
+export async function saveClipping(item: ClippingItem): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("clippings").insert([item]);
+    } catch (err) {
+      console.error("Erro ao salvar clipping no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Update Clipping
+export async function updateClipping(item: ClippingItem): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("clippings").update(item).eq("id", item.id);
+    } catch (err) {
+      console.error("Erro ao atualizar clipping no Supabase:", err);
+    }
+  }
+}
+
+// Helper: Delete Clipping
+export async function deleteClipping(id: string): Promise<void> {
+  if (supabase) {
+    try {
+      await supabase.from("clippings").delete().eq("id", id);
+    } catch (err) {
+      console.error("Erro ao excluir clipping do Supabase:", err);
+    }
+  }
+}
+
+// Helper: Get Contact Messages (admin only)
+export async function getContactMessages() {
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (!error && data) return data;
+    } catch (err) {
+      console.error("Erro ao buscar mensagens de contato:", err);
+    }
+  }
+  return [];
 }
 
 // Helper: Fetch Approved Testimonials (Public)

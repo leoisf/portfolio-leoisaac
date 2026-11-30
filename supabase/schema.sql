@@ -31,7 +31,7 @@ create table if not exists profile_settings (
 
 -- 2. TABELA DE PROJETOS
 create table if not exists projects (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   title text not null,
   slug text unique not null,
   short_description text not null,
@@ -43,12 +43,20 @@ create table if not exists projects (
   category text default 'Full Stack',
   is_featured boolean default false,
   display_order int default 0,
-  created_at timestamptz default now()
+  created_at timestamptz default now(),
+  repo_name text,
+  repo_type text,
+  primary_language text,
+  default_branch text,
+  highlights text[] default '{}',
+  clipping_anchor text,
+  stars_count int default 0,
+  forks_count int default 0
 );
 
 -- 3. TABELA DE CERTIFICADOS
 create table if not exists certificates (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   title text not null,
   issuer text not null,
   issue_date text,
@@ -63,16 +71,17 @@ create table if not exists certificates (
 
 -- 4. TABELA DE HABILIDADES (SKILLS)
 create table if not exists skills (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   name text not null,
   category text not null,
   icon_name text,
+  level text,
   display_order int default 0
 );
 
 -- 5. TABELA DE INICIATIVAS SOCIAIS
 create table if not exists social_initiatives (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   title text not null,
   role text not null,
   period text not null,
@@ -86,7 +95,7 @@ create table if not exists social_initiatives (
 -- 6. TABELA DE MENSAGENS DE CONTATO
 -- 6. TABELA DE CLIPPINGS / MATÉRIAS
 create table if not exists clippings (
-  id uuid primary key default gen_random_uuid(),
+  id text primary key,
   title text not null,
   source text not null,
   date text,

@@ -110,7 +110,7 @@ export default function AdminProjetosPage() {
       await updateProject(updated);
     } else {
       const newProject: Project = {
-        id: "proj-" + Date.now(),
+        id: crypto.randomUUID(),
         title: formData.title,
         slug: formData.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         short_description: formData.short_description,

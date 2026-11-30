@@ -92,7 +92,7 @@ export default function AdminCertificadosPage() {
       await updateCertificate(updated);
     } else {
       const newCert: Certificate = {
-        id: "cert-" + Date.now(),
+        id: crypto.randomUUID(),
         title: formData.title,
         issuer: formData.issuer,
         category: formData.category,
