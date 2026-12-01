@@ -374,7 +374,9 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 bucket="media"
                 folder="testimonials"
                 hint="PNG, JPG ou WebP · Máx 5 MB · Aparece no card do depoimento"
-                previewClassName="h-24 w-24 object-cover object-center rounded-2xl mx-auto"
+                previewClassName="h-24 w-24 object-cover object-center rounded-full mx-auto"
+                enableCrop={true}
+                cropShape="circle"
               />              <div>
                 <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">
                   {t.testimonials.formMessage} *

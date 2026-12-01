@@ -223,7 +223,9 @@ export default function AdminPerfilPage() {
               bucket="media"
               folder="profile"
               hint="PNG, JPG ou WebP · Máx 5 MB"
-              previewClassName="h-40 w-full object-cover object-center rounded-xl"
+              previewClassName="h-40 w-40 object-cover object-center rounded-full mx-auto"
+              enableCrop={true}
+              cropShape="circle"
             />
             <ImageUpload
               label="Currículo PDF"

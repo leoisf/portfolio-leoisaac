@@ -366,7 +366,9 @@ export default function AdminDepoimentosPage() {
             bucket="media"
             folder="testimonials"
             hint="PNG, JPG ou WebP · Máx 5 MB"
-            previewClassName="h-24 w-24 object-cover object-center rounded-2xl mx-auto"
+            previewClassName="h-24 w-24 object-cover object-center rounded-full mx-auto"
+            enableCrop={true}
+            cropShape="circle"
           />
 
           <div className="flex items-center gap-2">
