@@ -50,3 +50,9 @@ CREATE POLICY "Public update docs" ON storage.objects
 
 CREATE POLICY "Public delete docs" ON storage.objects
   FOR DELETE USING (bucket_id = 'docs');
+
+-- ============================================================
+-- MIGRAÇÃO: adiciona avatar_url na tabela testimonials
+-- Execute no SQL Editor do Supabase
+-- ============================================================
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS avatar_url text;

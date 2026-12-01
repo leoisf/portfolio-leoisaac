@@ -14,6 +14,7 @@ import {
   EyeOff 
 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { ImageUpload } from "@/components/ui/ImageUpload";
 import {
   getAllTestimonials,
   submitTestimonial,
@@ -34,6 +35,7 @@ export default function AdminDepoimentosPage() {
     relationship: "Colega de Equipe" as Testimonial["relationship"],
     linkedin_url: "",
     message: "",
+    avatar_url: "",
     is_approved: true
   });
 
@@ -61,6 +63,7 @@ export default function AdminDepoimentosPage() {
       relationship: "Colega de Equipe",
       linkedin_url: "",
       message: "",
+      avatar_url: "",
       is_approved: true
     });
     setIsModalOpen(true);
@@ -75,6 +78,7 @@ export default function AdminDepoimentosPage() {
       relationship: item.relationship,
       linkedin_url: item.linkedin_url || "",
       message: item.message,
+      avatar_url: item.avatar_url || "",
       is_approved: item.is_approved
     });
     setIsModalOpen(true);
@@ -91,6 +95,7 @@ export default function AdminDepoimentosPage() {
       company: formData.company.trim() || undefined,
       relationship: formData.relationship,
       linkedin_url: formData.linkedin_url.trim() || undefined,
+      avatar_url: formData.avatar_url.trim() || undefined,
       message: formData.message.trim(),
       is_approved: formData.is_approved,
       created_at: editingItem ? editingItem.created_at : new Date().toISOString().split("T")[0]
@@ -195,8 +200,14 @@ export default function AdminDepoimentosPage() {
                 >
                   <td className="py-4 px-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
-                        <MessageSquareQuote className="w-4 h-4" />
+                      <div className="w-9 h-9 rounded-xl overflow-hidden shrink-0">
+                        {item.avatar_url ? (
+                          <img src={item.avatar_url} alt={item.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
+                            <MessageSquareQuote className="w-4 h-4" />
+                          </div>
+                        )}
                       </div>
                       <div>
                         <p className="font-bold text-zinc-900 dark:text-white">{item.name}</p>
@@ -347,6 +358,16 @@ export default function AdminDepoimentosPage() {
               className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white"
             />
           </div>
+
+          <ImageUpload
+            label="Foto de Perfil (opcional)"
+            value={formData.avatar_url}
+            onChange={(url) => setFormData({ ...formData, avatar_url: url })}
+            bucket="media"
+            folder="testimonials"
+            hint="PNG, JPG ou WebP · Máx 5 MB"
+            previewClassName="h-24 w-24 object-cover object-center rounded-2xl mx-auto"
+          />
 
           <div className="flex items-center gap-2">
             <input

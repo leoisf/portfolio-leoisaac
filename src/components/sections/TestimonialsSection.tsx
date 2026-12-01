@@ -15,6 +15,7 @@ import {
   ChevronDown,
   ChevronUp
 } from "lucide-react";
+import { ImageUpload } from "@/components/ui/ImageUpload";
 
 interface TestimonialsSectionProps {
   testimonials: Testimonial[];
@@ -35,7 +36,8 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
     company: "",
     relationship: "Colega de Equipe" as Testimonial["relationship"],
     linkedin_url: "",
-    message: ""
+    message: "",
+    avatar_url: ""
   });
 
   // Mantém a seção visível mesmo sem depoimentos ainda, para permitir que o
@@ -73,6 +75,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
         relationship: formData.relationship,
         message: formData.message.trim(),
         linkedin_url: formData.linkedin_url.trim() || undefined,
+        avatar_url: formData.avatar_url.trim() || undefined,
         is_approved: true,
         is_featured: false,
         created_at: new Date().toISOString().split("T")[0]
@@ -86,7 +89,8 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
         company: "",
         relationship: "Colega de Equipe",
         linkedin_url: "",
-        message: ""
+        message: "",
+        avatar_url: ""
       });
     } finally {
       setSubmitting(false);
@@ -163,7 +167,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                     {item.relationship}
                   </span>
                   <span className="text-[10px] sm:text-xs font-mono text-zinc-400">
-                    {item.created_at}
+                    {new Date(item.created_at).toLocaleDateString(
+                      language === "en" ? "en-US" : "pt-BR",
+                      { day: "2-digit", month: "short", year: "numeric" }
+                    )}
                   </span>
                 </div>
 
@@ -179,8 +186,18 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               {/* Author Footer */}
               <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 text-white font-mono text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0 shadow-xs">
-                    {getInitials(item.name)}
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl overflow-hidden shrink-0 shadow-xs">
+                    {item.avatar_url ? (
+                      <img
+                        src={item.avatar_url}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 text-white font-mono text-[10px] sm:text-xs font-bold flex items-center justify-center">
+                        {getInitials(item.name)}
+                      </div>
+                    )}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -350,7 +367,15 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 />
               </div>
 
-              <div>
+              <ImageUpload
+                label="Foto de Perfil (opcional)"
+                value={formData.avatar_url}
+                onChange={(url) => setFormData({ ...formData, avatar_url: url })}
+                bucket="media"
+                folder="testimonials"
+                hint="PNG, JPG ou WebP · Máx 5 MB · Aparece no card do depoimento"
+                previewClassName="h-24 w-24 object-cover object-center rounded-2xl mx-auto"
+              />              <div>
                 <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">
                   {t.testimonials.formMessage} *
                 </label>

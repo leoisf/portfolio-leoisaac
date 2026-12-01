@@ -101,6 +101,7 @@ export interface Testimonial {
   message: string;
   rating?: number;
   linkedin_url?: string;
+  avatar_url?: string;
   is_approved: boolean;
   is_featured?: boolean;
   created_at: string;
