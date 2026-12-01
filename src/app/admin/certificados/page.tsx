@@ -5,6 +5,7 @@ import { initialCertificates } from "@/data/initialData";
 import { Certificate } from "@/types/database";
 import { Plus, Trash2, Edit2, Award, RotateCcw } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { ImageUpload } from "@/components/ui/ImageUpload";
 import { 
   getCertificates, 
   saveCertificate, 
@@ -282,16 +283,15 @@ export default function AdminCertificadosPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">Caminho da Imagem</label>
-            <input
-              type="text"
-              value={formData.image_url}
-              onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              placeholder="/images/certificates/01.png"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white"
-            />
-          </div>
+          <ImageUpload
+            label="Imagem do Certificado"
+            value={formData.image_url}
+            onChange={(url) => setFormData({ ...formData, image_url: url })}
+            bucket="media"
+            folder="certificates"
+            hint="PNG, JPG ou WebP · Máx 5 MB"
+            previewClassName="h-36 w-full object-cover object-top rounded-xl"
+          />
 
           <div className="p-3 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/60">
             <label className="flex items-center gap-2.5 cursor-pointer select-none">

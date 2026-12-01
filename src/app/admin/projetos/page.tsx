@@ -5,6 +5,7 @@ import { initialProjects } from "@/data/initialData";
 import { Project } from "@/types/database";
 import { Plus, Trash2, Edit2, ExternalLink, Image as ImageIcon, Check, RotateCcw, FolderGit2 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { ImageUpload } from "@/components/ui/ImageUpload";
 import { 
   getProjects, 
   saveProject, 
@@ -323,9 +324,8 @@ export default function AdminProjetosPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">Repositório Git (ex: leoisf/meu-repo)</label>
+          <div>
+            <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">Repositório Git (ex: leoisf/meu-repo)</label>
               <input
                 type="text"
                 value={formData.repo_name}
@@ -368,6 +368,16 @@ export default function AdminProjetosPage() {
               />
             </div>
           </div>
+
+          <ImageUpload
+            label="Imagem do Projeto"
+            value={formData.image_url}
+            onChange={(url) => setFormData({ ...formData, image_url: url })}
+            bucket="media"
+            folder="projects"
+            hint="PNG, JPG ou WebP · Máx 5 MB"
+            previewClassName="h-36 w-full object-cover object-center rounded-xl"
+          />
 
           <div>
             <label className="block text-xs font-mono text-zinc-700 dark:text-zinc-300 mb-1">

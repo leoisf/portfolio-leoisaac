@@ -12,7 +12,6 @@ import { CertificatesSection } from "@/components/sections/CertificatesSection";
 import { ClippingSection } from "@/components/sections/ClippingSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { AdminFloatingBar } from "@/components/AdminFloatingBar";
 import { CvSelectorModal } from "@/components/ui/CvSelectorModal";
 import { 
   getProfile, 
@@ -99,7 +98,6 @@ export default function HomePage() {
 
       <Footer />
       <CvSelectorModal />
-      <AdminFloatingBar />
     </div>
   );
 }

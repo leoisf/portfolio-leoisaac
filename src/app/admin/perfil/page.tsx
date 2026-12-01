@@ -22,6 +22,7 @@ import {
   EyeOff
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/components/icons";
+import { ImageUpload } from "@/components/ui/ImageUpload";
 import { 
   getProfile, 
   updateProfile, 
@@ -214,12 +215,32 @@ export default function AdminPerfilPage() {
             />
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <ImageUpload
+              label="Foto de Perfil"
+              value={profile.avatar_url || ""}
+              onChange={(url) => setProfile(prev => ({ ...prev, avatar_url: url }))}
+              bucket="media"
+              folder="profile"
+              hint="PNG, JPG ou WebP · Máx 5 MB"
+              previewClassName="h-40 w-full object-cover object-center rounded-xl"
+            />
+            <ImageUpload
+              label="Currículo PDF"
+              value={profile.cv_url || ""}
+              onChange={(url) => setProfile(prev => ({ ...prev, cv_url: url }))}
+              bucket="docs"
+              folder="cv"
+              accept="application/pdf"
+              hint="Somente PDF · Máx 5 MB"
+            />
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
               <label className="block text-xs font-mono text-zinc-500 mb-1.5">
                 Anos de Experiência em TI
-              </label>
-              <input
+              </label>              <input
                 type="number"
                 name="years_experience"
                 value={profile.years_experience}

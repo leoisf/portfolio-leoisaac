@@ -98,19 +98,18 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                 <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                   <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </span>
-                <h4 className="sm:hidden text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                {/* Único h4 — visível em mobile inline, oculto em desktop (reaparece abaixo) */}
+                <h4 className="sm:hidden text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate flex-1">
                   {skill.name}
                 </h4>
-                <span className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
                   {skill.category.split(" ")[0]}
                 </span>
               </div>
+              {/* Único h4 desktop — oculto em mobile para evitar duplicação no DOM */}
               <h4 className="hidden sm:block text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
                 {skill.name}
               </h4>
-              <span className="sm:hidden text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
-                {skill.category.split(" ")[0]}
-              </span>
             </div>
           );
         })}

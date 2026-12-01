@@ -454,6 +454,35 @@ export async function getContactMessages() {
   return [];
 }
 
+// Helper: Upload file to Supabase Storage
+// bucket: "media" (images) | "docs" (PDFs)
+// path: relative path inside the bucket, e.g. "certificates/foto.png"
+// Returns the public URL of the uploaded file, or null on failure
+export async function uploadFile(
+  file: File,
+  bucket: "media" | "docs",
+  path: string
+): Promise<string | null> {
+  if (!supabase) {
+    console.warn("Supabase não configurado — upload indisponível.");
+    return null;
+  }
+  try {
+    const { error } = await supabase.storage
+      .from(bucket)
+      .upload(path, file, { upsert: true });
+    if (error) {
+      console.error("Erro no upload:", error.message);
+      return null;
+    }
+    const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+    return data.publicUrl;
+  } catch (err) {
+    console.error("Erro inesperado no upload:", err);
+    return null;
+  }
+}
+
 // Helper: Fetch Approved Testimonials (Public)
 export async function getTestimonials(): Promise<Testimonial[]> {
   const all = await getAllTestimonials();
